@@ -41,17 +41,6 @@ if (slides) {
   dots.forEach((d, k) => d.addEventListener('click', () => { clearInterval(timer); go(k); }));
 }
 
-// floor type row: arrows move one photo and wrap around at the ends
-$$('[data-slide]').forEach((b) => b.addEventListener('click', () => {
-  const row = $('[data-tiles]', b.parentElement!)!;
-  const dir = Number(b.dataset.slide);
-  const max = row.scrollWidth - row.clientWidth;
-  const behavior: ScrollBehavior = calm ? 'auto' : 'smooth';
-  if (dir > 0 && row.scrollLeft >= max - 4) row.scrollTo({ left: 0, behavior });
-  else if (dir < 0 && row.scrollLeft <= 4) row.scrollTo({ left: max, behavior });
-  else row.scrollBy({ left: dir * (row.firstElementChild!.clientWidth + 8), behavior });
-}));
-
 // before / after
 $$<HTMLInputElement>('[data-ba]').forEach((r) => r.addEventListener('input', () => r.parentElement!.style.setProperty('--pos', r.value + '%')));
 

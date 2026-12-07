@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { LuPhone, LuInstagram, LuFacebook, LuMenu, LuMessageCircle, LuFileText, LuRuler, LuHammer, LuCircleCheck, LuMapPin, LuStar, LuArrowRight, LuMail, LuClock, LuArrowUp, LuChevronLeft, LuChevronRight, LuShieldCheck, LuZap, LuCreditCard, LuBadgeCheck, LuHandCoins, LuMousePointerClick, LuListChecks } from 'react-icons/lu';
+import { LuPhone, LuInstagram, LuFacebook, LuMenu, LuMessageCircle, LuFileText, LuRuler, LuHammer, LuCircleCheck, LuMapPin, LuStar, LuArrowRight, LuMail, LuClock, LuArrowUp, LuShieldCheck, LuZap, LuCreditCard, LuBadgeCheck, LuHandCoins, LuMousePointerClick, LuListChecks } from 'react-icons/lu';
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -265,12 +265,8 @@ function Home() {
 
       <section className="find">
         <h2>Find the Right Floor for Your Space</h2>
-        <div className="slider">
-        <div className="tiles" data-tiles>
+        <div className="tiles">
           {live.map((s) => <a key={s.slug} href={href('services/' + s.slug)}>{s.photo && <Pic slug={s.photo} alt="" sizes="(min-width: 900px) 20vw, 70vw" />}<b>{s.name.replace(' Installation', '')}</b></a>)}
-        </div>
-          <button type="button" className="arrow prev" aria-label="Previous floor type" data-slide="-1"><LuChevronLeft /></button>
-          <button type="button" className="arrow next" aria-label="Next floor type" data-slide="1"><LuChevronRight /></button>
         </div>
       </section>
 
