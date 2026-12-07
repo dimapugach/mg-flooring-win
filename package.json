@@ -1,0 +1,8 @@
+{
+  "name": "mg-flooring-win",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsx build.tsx", "preview": "PREVIEW=1 tsx build.tsx" },
+  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0", "react-icons": "^5.5.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "tsx": "^4.20.0", "typescript": "^6.0.0" }
+}

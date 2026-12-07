@@ -1,0 +1,202 @@
+{
+ "commercial-herringbone-carpet-tile-open-space": {
+  "w": 1152,
+  "h": 2048,
+  "sizes": [
+   480,
+   960,
+   1152
+  ]
+ },
+ "commercial-carpet-tile-mezzanine": {
+  "w": 1152,
+  "h": 2048,
+  "sizes": [
+   480,
+   960,
+   1152
+  ]
+ },
+ "office-carpet-tile-installation": {
+  "w": 2048,
+  "h": 1536,
+  "sizes": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "office-suite-carpet-tile": {
+  "w": 2048,
+  "h": 1536,
+  "sizes": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "kitchen-wood-look-plank-flooring": {
+  "w": 720,
+  "h": 960,
+  "sizes": [
+   480,
+   720
+  ]
+ },
+ "room-grey-plank-flooring-patio-door": {
+  "w": 752,
+  "h": 1008,
+  "sizes": [
+   480,
+   752
+  ]
+ },
+ "bedroom-light-grey-plank-flooring": {
+  "w": 752,
+  "h": 1008,
+  "sizes": [
+   480,
+   752
+  ]
+ },
+ "hallway-grey-plank-flooring": {
+  "w": 752,
+  "h": 1008,
+  "sizes": [
+   480,
+   752
+  ]
+ },
+ "carpet-installation-room-white-fireplace": {
+  "w": 720,
+  "h": 960,
+  "sizes": [
+   480,
+   720
+  ]
+ },
+ "carpet-installation-open-room": {
+  "w": 720,
+  "h": 960,
+  "sizes": [
+   480,
+   720
+  ]
+ },
+ "living-room-carpet-fireplace": {
+  "w": 720,
+  "h": 960,
+  "sizes": [
+   480,
+   720
+  ]
+ },
+ "entry-carpet-curved-transition": {
+  "w": 720,
+  "h": 960,
+  "sizes": [
+   480,
+   720
+  ]
+ },
+ "bathroom-wood-look-plank-flooring": {
+  "w": 752,
+  "h": 1008,
+  "sizes": [
+   480,
+   752
+  ]
+ },
+ "care-corridor-before-flooring": {
+  "w": 720,
+  "h": 960,
+  "sizes": [
+   480,
+   720
+  ]
+ },
+ "care-corridor-after-plank-flooring": {
+  "w": 720,
+  "h": 960,
+  "sizes": [
+   480,
+   720
+  ]
+ },
+ "bathroom-stone-look-flooring": {
+  "w": 2048,
+  "h": 1947,
+  "sizes": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "bathroom-marble-look-flooring-installation": {
+  "w": 1350,
+  "h": 1800,
+  "sizes": [
+   480,
+   960,
+   1350
+  ]
+ },
+ "hero-oak-living-room": {
+  "w": 1080,
+  "h": 1550,
+  "sizes": [
+   480,
+   960,
+   1080
+  ]
+ },
+ "hero-kitchen-wood-floor": {
+  "w": 1080,
+  "h": 1080,
+  "sizes": [
+   480,
+   960,
+   1080
+  ]
+ },
+ "hero-oak-lounge": {
+  "w": 1080,
+  "h": 1549,
+  "sizes": [
+   480,
+   960,
+   1080
+  ]
+ },
+ "tile-brick-backsplash-sink": {
+  "w": 471,
+  "h": 466,
+  "sizes": [
+   471
+  ]
+ },
+ "tile-white-kitchen-range-wall": {
+  "w": 399,
+  "h": 501,
+  "sizes": [
+   399
+  ]
+ },
+ "tile-grey-vertical-bathroom-wall": {
+  "w": 554,
+  "h": 554,
+  "sizes": [
+   480,
+   554
+  ]
+ },
+ "tile-grey-kitchen-backsplash": {
+  "w": 1280,
+  "h": 854,
+  "sizes": [
+   480,
+   960,
+   1280
+  ]
+ }
+}
