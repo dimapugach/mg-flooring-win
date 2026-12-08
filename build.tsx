@@ -249,6 +249,65 @@ const WHY = [
   ['Start to Finish', 'From floor preparation to the final installation.'],
 ];
 
+const LAM_LAYERS = [
+  ['Wear Layer', 'Clear top surface that helps resist scratches and stains.'],
+  ['Decorative Layer', 'The printed wood design and its texture.'],
+  ['Core Layer (HDF)', 'High-density fibreboard that gives the plank its strength.'],
+  ['Balancing Layer', 'Helps the plank stay flat and stable.'],
+  ['Underlayment', 'Soft backing for sound and comfort. Attached on some products only.'],
+];
+const LAM_WHY = ['The look of real wood', 'Helps resist scratches and daily wear', 'Often costs less than solid hardwood', 'Easy day-to-day cleaning', 'Many colours and plank styles', 'Click-together planks on many products', 'Water-resistant options available'];
+const LAM_ROOMS = [['lam-living', 'Living Rooms'], ['lam-bedroom', 'Bedrooms'], ['lam-dining', 'Dining Rooms'], ['lam-hallway', 'Hallways'], ['lam-office', 'Home Offices'], ['lam-condo', 'Condos and Rentals']];
+const LAM_SHADES = [['lam-light-oak', 'Light Oak'], ['lam-natural-oak', 'Natural Oak'], ['lam-grey-oak', 'Grey Oak'], ['lam-warm-brown', 'Warm Brown'], ['lam-dark', 'Dark Wood'], ['lam-modern-grey', 'Modern Grey']];
+
+const Laminate = () => (
+  <div className="lam">
+    <section className="wrap lam-intro">
+      <p className="eyebrow">Laminate Flooring in {co.city}</p>
+      <h2>What Is Laminate?</h2>
+      <p>Laminate gives you the look of wood in a plank built from several layers. Today's products show grain, knots and texture, in a wide choice of plank sizes.</p>
+    </section>
+
+    <div className="lam-layers">
+      <picture>
+        <source media="(min-width: 900px)" srcSet={`${base}img/lam-layers-1200.webp 1200w, ${base}img/lam-layers-1672.webp 1672w`} sizes="(min-width: 1240px) 1200px, 100vw" />
+        <img src={`${base}img/lam-layers-photo-640.webp`} srcSet={`${base}img/lam-layers-photo-640.webp 640w, ${base}img/lam-layers-photo-1182.webp 1182w`} sizes="100vw" width={1182} height={941} loading="lazy" decoding="async" alt="Layers of a laminate plank: wear layer, decorative layer, HDF core, balancing layer and underlayment" />
+      </picture>
+      <ol>{LAM_LAYERS.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>
+      <p className="note">Layers and features vary by product.</p>
+    </div>
+
+    <section className="wrap split lam-why">
+      <div><h2>Why Choose Laminate?</h2>
+        <ul>{LAM_WHY.map((t) => <li key={t}><LuCircleCheck /> {t}</li>)}</ul>
+        <p className="note">Wear and water ratings depend on the product and the room.</p></div>
+      <Pic slug="lam-why" alt="Dining and living area with a light wood-look floor" sizes="(min-width: 900px) 45vw, 100vw" />
+    </section>
+
+    <section className="wrap lam-rooms">
+      <h2>Where Does Laminate Work Well?</h2>
+      <p>It suits many dry, busy rooms. Choose it by how much traffic and moisture the space gets.</p>
+      <ul className="lam-grid">{LAM_ROOMS.map(([s, t]) => <li key={s}><Pic slug={s} alt={t} sizes="(min-width: 900px) 30vw, 50vw" /><b>{t}</b></li>)}</ul>
+    </section>
+
+    <section className="wrap lam-vs">
+      <h2>Laminate or Vinyl?</h2>
+      <div>
+        <article><h3>Laminate</h3><ul><li>Wood look</li><li>Rigid, solid feel</li><li>Good scratch resistance</li><li>Water rating depends on the product</li></ul></article>
+        <article><h3>Luxury Vinyl</h3><ul><li>Wood and stone looks</li><li>Softer, flexible options</li><li>Waterproof options</li><li>Compare wear layer ratings</li></ul></article>
+      </div>
+      <p>The better choice depends on the room and how you use it. Ask us when you request a quote.</p>
+    </section>
+
+    <section className="wrap lam-shades">
+      <h2>Find a Look for Your Space</h2>
+      <ul className="lam-grid">{LAM_SHADES.map(([s, t]) => <li key={s}><Pic slug={s} alt={t + ' wood shade'} sizes="(min-width: 900px) 16vw, 50vw" /><b>{t}</b></li>)}</ul>
+      <p className="actions"><a className="btn" href={href('quote')}>{CTA}</a><a className="btn light" href={href('contact')}>Contact Us</a></p>
+      <p className="note">Photos are for illustration only and do not show our completed projects.</p>
+    </section>
+  </div>
+);
+
 function Home() {
   return (
     <>
@@ -263,6 +322,8 @@ function Home() {
           <p className="actions"><a className="btn" href={href('quote')}>{CTA}</a><a className="btn light" href={href('projects')}>Explore Our Projects</a></p>
         </div>
       </section>
+
+      <Laminate />
 
       <section className="find">
         <h2>Find the Right Floor for Your Space</h2>
