@@ -43,7 +43,7 @@ export const heroAlt: Record<string, string> = {
 export const ownerPhoto = ''; // slug of an owner/team photo for the About page
 
 export type Service = {
-  slug: string; name: string; confirmed: boolean; photo?: string; examples?: { slug: string; alt: string }[];
+  slug: string; name: string; confirmed: boolean; photo?: string; hero?: string; examples?: { slug: string; alt: string }[];
   summary: string; details: string[]; keywords: string;
 };
 
@@ -70,7 +70,9 @@ export const services: Service[] = [
       { slug: 'tile-grey-kitchen-backsplash', alt: 'Grey rectangular wall tile behind a kitchen sink' },
       { slug: 'tile-white-kitchen-range-wall', alt: 'Glossy white tile wall behind a kitchen range' },
     ] },
-  { slug: 'bathroom-flooring', name: 'Bathroom Flooring', confirmed: true, photo: 'bathroom-marble-look-flooring-installation',
+  { slug: 'bathroom-flooring', name: 'Bathroom Flooring', confirmed: true, photo: 'bathroom-marble-look-flooring-installation', hero: 'bath-grey-1',
+    // stock photos from Unsplash (Dima, 8 Dec 2026); the page labels them as not our projects
+    examples: [2, 3, 4].map((i) => ({ slug: `bath-grey-${i}`, alt: 'Bathroom with a grey floor (stock photo)' })),
     summary: 'Wood, stone and marble looks for bathrooms.',
     details: ['Bathrooms need a surface and edge details that cope with water.', 'Layouts are cut around tubs, shower bases, toilet flanges and heaters.', 'Choose from wood-look planks or stone and marble looks.'],
     keywords: 'Bathroom Flooring Winnipeg' },

@@ -415,10 +415,10 @@ function ServicePage({ s }: { s: Service }) {
       <Head title={s.name + ' in ' + co.city} sub={s.summary} />
       <section className="wrap split">
         <div>{s.details.map((d) => <p key={d} className="lead">{d}</p>)}<p className="actions"><a className="btn" href={href('quote')}>{CTA}</a></p></div>
-        {s.photo && <Pic slug={s.photo} alt={s.examples ? s.name + ' style example' : s.name + ' project'} sizes="(min-width: 900px) 50vw, 100vw" />}
+        {s.photo && <Pic slug={s.hero ?? s.photo} alt={s.examples ? s.name + ' style example' : s.name + ' project'} sizes="(min-width: 900px) 50vw, 100vw" />}
       </section>
       {s.examples && <section className="wrap" data-gallery><H2>{s.name.replace(' Installation', '')} styles</H2><p className="fine">Style examples for inspiration. These are not MG Flooring Win projects.</p><div className="masonry">{s.examples.map((x) => <figure key={x.slug}><button type="button" data-full={full(x.slug)} data-alt={x.alt}><Pic slug={x.slug} alt={x.alt} /></button></figure>)}</div></section>}
-      {list.length > 0 && <section className="wrap"><H2>Our {s.name.replace(' Installation', '').toLowerCase()} photos</H2><Gallery list={list} /></section>}
+      {!s.examples && list.length > 0 && <section className="wrap"><H2>Our {s.name.replace(' Installation', '').toLowerCase()} photos</H2><Gallery list={list} /></section>}
       <Cta />
     </>
   );
