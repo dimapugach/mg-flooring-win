@@ -34,7 +34,7 @@ const full = (slug: string) => `${base}img/${slug}-${img[slug].sizes.at(-1)}.web
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const tel = 'tel:' + co.phone.replace(/[^+\d]/g, '');
 
-const nav: [string, string][] = [['index', 'Home'], ['about', 'About Us'], ['services', 'Flooring Services'], ['projects', 'Our Projects'], ['before-after', 'Before & After'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['contact', 'Contact']];
+const nav: [string, string][] = [['index', 'Home'], ['about', 'About Us'], ['services', 'Flooring Services'], ['projects', 'Our Projects'], ['before-after', 'Before & After'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['contact', 'Contact Us']];
 
 const Brand = () => (
   <a className="brand" href={href('index')}>
@@ -79,7 +79,7 @@ function Footer() {
         <div className="cols">
           <div><h3>Services</h3>{live.map((s) => <a key={s.slug} href={href('services/' + s.slug)}>{s.name}</a>)}<a href={href('floor-replacement')}>Floor Replacement</a></div>
           <div><h3>Explore</h3><a href={href('projects')}>Our Projects</a><a href={href('before-after')}>Before &amp; After</a><a href={href('flooring-comparison')}>Compare Flooring</a><a href={href('estimate')}>Estimate Calculator</a>{showFin && <a href={href('financing')}>Financing</a>}</div>
-          <div><h3>Contact</h3>{co.phone && <a href={tel}>{co.phone}</a>}{co.email && <a href={'mailto:' + co.email}>{co.email}</a>}<a href={href('quote')}>{CTA}</a><span>{co.serviceArea}</span>{co.hours && <span>{co.hours}</span>}</div>
+          <div><h3>Contact Us</h3>{co.phone && <a href={tel}>{co.phone}</a>}{co.email && <a href={'mailto:' + co.email}>{co.email}</a>}<a href={href('quote')}>{CTA}</a><span>{co.serviceArea}</span>{co.hours && <span>{co.hours}</span>}</div>
           <div><h3>Follow Us</h3><Socials /></div>
         </div>
         <p className="legal"><span>© {new Date().getFullYear()} {co.name}. All rights reserved.</span><a href={href('privacy')}>Privacy</a></p>

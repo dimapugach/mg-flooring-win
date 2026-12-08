@@ -31,6 +31,7 @@ main section:last-child{margin-bottom:0}
 .top nav>a:not(.btn):hover,.top nav a[aria-current]:not([aria-current=false]){border-color:var(--caramel)}
 .top .phone span{display:none}
 @media(max-width:1279px),(min-width:1500px){.top .phone span{display:inline}}
+@media(min-width:1280px) and (max-width:1399px){.top nav{gap:11px}}
 .reach{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px;font-size:1.05rem}
 .socials{display:inline-flex;gap:12px;font-size:1.1rem}.socials a:hover{color:var(--caramel)}
 .burger{display:none;background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer;padding:8px}
