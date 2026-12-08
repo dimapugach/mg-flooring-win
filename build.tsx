@@ -34,7 +34,7 @@ const full = (slug: string) => `${base}img/${slug}-${img[slug].sizes.at(-1)}.web
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const tel = 'tel:' + co.phone.replace(/[^+\d]/g, '');
 
-const nav: [string, string][] = [['index', 'Home'], ['about', 'About Us'], ['services', 'Flooring Services'], ['projects', 'Our Projects'], ['before-after', 'Before & After'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['contact', 'Contact Us']];
+const nav: [string, string][] = [['index', 'Home'], ['about', 'About Us'], ['products', 'Products'], ['services', 'Flooring Services'], ['projects', 'Our Projects'], ['before-after', 'Before & After'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['contact', 'Contact Us']];
 
 const Brand = () => (
   <a className="brand" href={href('index')}>
@@ -101,6 +101,9 @@ const Head = ({ title, children, sub }: { title: string; children?: React.ReactN
 const H2 = ({ children, to, label }: { children: React.ReactNode; to?: string; label?: string }) => (
   <div className="h2row"><h2>{children}</h2>{to && <a className="more" href={href(to)}>{label} <LuArrowRight /></a>}</div>
 );
+
+// empty for now: product photos will be added later
+const Products = () => (<><Head title="Products" /><section style={{ minHeight: '60vh', margin: 0, background: 'var(--ink)' }} /></>);
 
 const ServiceCards = () => (
   <div className="services">
@@ -540,6 +543,7 @@ const pages: Page[] = [
   { route: 'about', title: 'About Us | MG Flooring Win, Winnipeg', desc: 'MG Flooring Win installs flooring in homes and commercial spaces in Winnipeg, Manitoba.', el: () => <About /> },
   { route: 'services', title: 'Flooring Services Winnipeg | MG Flooring Win', desc: 'Carpet, carpet tile, plank, tile, bathroom and commercial flooring in Winnipeg.', el: () => <Services /> },
   ...live.map((s) => ({ route: 'services/' + s.slug, title: `${s.keywords} | MG Flooring Win`, desc: `${s.summary} ${s.keywords} by MG Flooring Win.`, el: () => <ServicePage s={s} />, photo: s.photo })),
+  { route: 'products', title: 'Flooring Products Winnipeg | MG Flooring Win', desc: 'Flooring products from MG Flooring Win.', el: () => <Products /> },
   { route: 'floor-replacement', title: 'Floor Replacement Winnipeg: Carpet, Hardwood, Laminate, Tile | MG Flooring Win', desc: 'Carpet, hardwood (parquet), laminate and kitchen backsplash tile replacement in Winnipeg, Manitoba.', el: () => <Replacement /> },
   { route: 'projects', title: 'Flooring Projects in Winnipeg | MG Flooring Win', desc: 'Photos of rooms, bathrooms, hallways and commercial floors installed by MG Flooring Win.', el: () => <Projects /> },
   ...projects.map((p) => ({ route: 'projects/' + p.slug, title: `${p.name} | MG Flooring Win Projects`, desc: p.description, el: () => <ProjectPage p={p} />, photo: p.photos[0].slug })),
@@ -592,7 +596,7 @@ if (PREVIEW) {
     fs.writeFileSync(file, doc({ ...p, body: shell(p.el()).replace(new RegExp(`data-r="${p.route.split('/')[0]}"`), '$& aria-current="page"') }));
   }
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n${SITE ? `Sitemap: ${SITE}/sitemap.xml\n` : ''}`);
-  if (SITE) fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${SITE}/${p.route === 'index' ? '' : p.route + '.html'}</loc></url>`).join('\n')}\n</urlset>\n`);
+  if (SITE) fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p.route !== 'products').map(/* empty page for now */ (p) => `<url><loc>${SITE}/${p.route === 'index' ? '' : p.route + '.html'}</loc></url>`).join('\n')}\n</urlset>\n`);
   else console.warn('SITE_URL not set: sitemap.xml and canonical links skipped.');
 }
 console.log(`Built ${PREVIEW ? 'preview' : pages.length + ' pages'} into ${OUT}/`);
