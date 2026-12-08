@@ -57,7 +57,9 @@ export const services: Service[] = [
     summary: 'Modular carpet tile for offices and open commercial floors.',
     details: ['Carpet tile covers large areas in a consistent pattern, including herringbone layouts.', 'A damaged tile can be lifted and replaced without redoing the room.', 'It is a common choice for offices because it softens noise.'],
     keywords: 'Carpet Tile Installation Winnipeg' },
-  { slug: 'plank-flooring', name: 'Plank Flooring Installation', confirmed: true, photo: 'room-grey-plank-flooring-patio-door',
+  { slug: 'plank-flooring', name: 'Plank Flooring Installation', confirmed: true, photo: 'room-grey-plank-flooring-patio-door', hero: 'plank-ex-1',
+    // stock photos from Unsplash (Dima, 8 Dec 2026); the page labels them as not our projects
+    examples: [2, 3, 4].map((i) => ({ slug: `plank-ex-${i}`, alt: 'Room with wood-look plank flooring (stock photo)' })),
     summary: 'Wood-look plank floors for kitchens, rooms and hallways.',
     details: ['Wood-look planks give the appearance of timber with simple day-to-day care.', 'Plank direction and seam stagger are planned around the room and its doorways.', 'Ask which product fits your space. Moisture resistance differs between products.'],
     keywords: 'Plank Flooring Installation Winnipeg' },

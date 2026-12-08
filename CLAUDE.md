@@ -65,3 +65,4 @@ Rooms делится на `idea-wood-*` (паркет) и `idea-carpet-*` (ко�
 
 ## Bathroom Flooring (8 декабря 2026)
 По просьбе Димы на странице услуги стоковые фото с серым полом (Unsplash, `bath-grey-*`) с пометкой «not MG Flooring Win projects». Маленькая картинка услуги на главной осталась настоящей.
+То же на странице Plank Flooring (`plank-ex-*`). Настоящие фото компании остаются в `projects` в `src/content.ts`, их можно вернуть.
