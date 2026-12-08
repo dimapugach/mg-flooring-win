@@ -37,7 +37,7 @@ if (slides) {
     pics.forEach((p, k) => p.classList.toggle('on', k === i));
     dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
   };
-  const auto = () => (calm ? 0 : window.setInterval(() => go(i + 1), 6000));
+  const auto = () => (calm ? 0 : window.setInterval(() => go(i + 1), 3000));
   let timer = auto();
   const pick = (n: number) => { clearInterval(timer); go(n); timer = auto(); }; // a manual change restarts the countdown
   dots.forEach((d, k) => d.addEventListener('click', () => pick(k)));
