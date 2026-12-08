@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 // MG Flooring Win: saves website requests into this Google Sheet and emails them to you.
 // Setup: open your Google Sheet > Extensions > Apps Script > paste this > Save > Run > Deploy.
 // The email goes to the Google account that owns this script.
