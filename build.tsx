@@ -378,12 +378,11 @@ const About = () => (
         <p className="lead">At MG Flooring Win, we specialize in professional flooring installation for residential and commercial properties throughout Winnipeg, Manitoba. Our services include carpet, carpet tile, and plank flooring installation, helping homeowners and businesses transform their spaces with beautiful, functional, and durable flooring solutions.</p>
         <p>We understand that quality flooring is more than just a finishing touch — it is an essential part of the comfort, appearance, and functionality of any space. Whether you are renovating your home, upgrading an office, improving a commercial property, or completing a new construction project, our focus is on precision, attention to detail, and professional craftsmanship.</p>
         <p>Every project is approached with care, from initial floor preparation to the final installation. We are committed to delivering results that complement your interior design, meet your practical needs, and enhance the overall appearance of your property.</p>
-        <p>Our project gallery features authentic photographs from completed residential and commercial installations, showcasing our workmanship, attention to detail, and dedication to quality. These are real projects, real spaces, and real results — not stock photography.</p>
         <p>At MG Flooring Win, our goal is to provide flooring solutions that combine style, comfort, functionality, and lasting value.</p>
         <p className="motto">Transform your space. Elevate your interior. Experience the difference.</p>
         <p className="motto"><strong>MG Flooring Win — Only If You Want the Best.</strong></p>
       </div>
-      <div className="stack">{ownerPhoto && <Pic slug={ownerPhoto} alt={`${co.name} team`} />}<Pic slug="bathroom-marble-look-flooring-installation" alt="Bathroom floor installation in progress" /></div>
+      <div className="stack">{ownerPhoto && <Pic slug={ownerPhoto} alt={`${co.name} team`} />}{[1, 2, 3].map((i) => <Pic key={i} slug={`about-installer-${i}`} alt="Installer laying a plank floor (stock photo)" sizes="(min-width: 900px) 45vw, 100vw" />)}<p className="stocknote">Stock photos from Unsplash, not our team.</p></div>
     </section>
     <Cta />
   </>

@@ -277,3 +277,4 @@ body.over .top.menu{background:var(--ink)}
 .ideas h4{font:700 1rem/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--caramel);margin-top:28px}
 .ideas-dark{background:var(--ink);color:#fff;padding:56px 0 64px;margin-top:48px}.ideas-dark .ideas{margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0}.ideas-dark h2,.ideas-dark h3{color:#fff}.ideas-dark .ideas>p,.ideas-dark .ideas .tag{color:rgba(255,255,255,.7)}.ideas-dark .ideas nav a{color:#fff;border-color:rgba(255,255,255,.5)}.ideas-dark .ideas nav a:hover{background:#fff;color:var(--ink)}.ideas-dark+.visit{margin-top:48px}
 .ideas-dark.flush{margin-top:0;padding-top:0}.ideas-dark.flush .ideas{margin-top:-32px;position:relative}
+.stack .stocknote{font-size:.8rem;color:var(--grey);text-align:center;margin:0}

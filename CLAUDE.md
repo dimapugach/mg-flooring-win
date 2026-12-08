@@ -59,3 +59,6 @@
 Компонент `Ideas` в `build.tsx`, фото `idea-*` — бесплатные с Unsplash. Это не работы компании: по просьбе Димы подписи под категориями убраны, но строку под заголовком (фото с Unsplash, не наши работы) не убирать. Эта же галерея на чёрном фоне стоит на главной вместо блока «Feeling Inspired?».
 В Basement Open Space есть подраздел Basement with Carpet (`idea-bcarpet-*`, 4 фото с Unsplash). Фото с iStock без купленной лицензии не брать.
 Rooms делится на `idea-wood-*` (паркет) и `idea-carpet-*` (ковёр), подобраны со страницы unsplash.com/photos/a-large-empty-room-with-a-large-window-zfTQuPPJ8Fw.
+
+## About Us (8 декабря 2026)
+По просьбе Димы справа три стоковых фото одного мастера (Unsplash, `about-installer-*`). Подпись «not our team» не убирать. Абзац про настоящие фото в галерее удалён, потому что галерея теперь стоковая.
