@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import images from './src/images.json';
-import { company as co, seo, heroSlides, heroAlt, ownerPhoto, services, projects, reviews, pricing, faq, brands, financing, type Project, type Service } from './src/content';
+import { company as co, seo, heroSlides, heroAlt, ownerPhoto, services, projects, reviews, pricing, faq, replacement, brands, financing, type Project, type Service } from './src/content';
 
 const PREVIEW = process.env.PREVIEW === '1' || process.argv.includes('--preview'); // the flag also works on Windows
 const OUT = PREVIEW ? 'dist-preview' : 'dist';
@@ -77,7 +77,7 @@ function Footer() {
       <div className="wrap">
         <a className="fulllogo" href={href('index')}><img src={`${base}img/logo-full.webp`} width={655} height={420} alt={`${co.name}, flooring installation service, ${co.city}, ${co.region}`} loading="lazy" /></a>
         <div className="cols">
-          <div><h3>Services</h3>{live.map((s) => <a key={s.slug} href={href('services/' + s.slug)}>{s.name}</a>)}</div>
+          <div><h3>Services</h3>{live.map((s) => <a key={s.slug} href={href('services/' + s.slug)}>{s.name}</a>)}<a href={href('floor-replacement')}>Floor Replacement</a></div>
           <div><h3>Explore</h3><a href={href('projects')}>Our Projects</a><a href={href('before-after')}>Before &amp; After</a><a href={href('flooring-comparison')}>Compare Flooring</a><a href={href('estimate')}>Estimate Calculator</a>{showFin && <a href={href('financing')}>Financing</a>}</div>
           <div><h3>Contact</h3>{co.phone && <a href={tel}>{co.phone}</a>}{co.email && <a href={'mailto:' + co.email}>{co.email}</a>}<a href={href('quote')}>{CTA}</a><span>{co.serviceArea}</span>{co.hours && <span>{co.hours}</span>}</div>
           <div><h3>Follow Us</h3><Socials /></div>
@@ -267,6 +267,7 @@ function Home() {
         <div className="tiles">
           {live.map((s) => <a key={s.slug} href={href('services/' + s.slug)}>{s.photo && <Pic slug={s.photo} alt="" sizes="(min-width: 900px) 20vw, 70vw" />}<b>{s.name.replace(' Installation', '')}</b></a>)}
         </div>
+        <ReplaceLink />
       </section>
 
       <section className="wrap split see">
@@ -389,7 +390,21 @@ const About = () => (
   </>
 );
 
-const Services = () => (<><Head title="Flooring Services" sub={`What we install in ${co.city}.`} /><section className="wrap"><ServiceCards /></section><Cta /></>);
+const ReplaceLink = () => <p className="repllink"><a className="more" href={href('floor-replacement')}>Replacing an old floor? Carpet, hardwood, laminate and backsplash tile <LuArrowRight /></a></p>;
+
+const Services = () => (<><Head title="Flooring Services" sub={`What we install in ${co.city}.`} /><section className="wrap"><ServiceCards /><ReplaceLink /></section><Cta /></>);
+
+const Replacement = () => (
+  <>
+    <Head title={'Floor Replacement in ' + co.city} sub="Carpet, hardwood, laminate and kitchen backsplash tile replacement." />
+    <section className="wrap narrow">
+      {replacement.map(([t, d]) => <article key={t} className="repl"><h2>{t}</h2><p>{d}</p></article>)}
+      <p>Mention your current floor when you request a quote and we will confirm what removal and preparation your project needs.</p>
+      <p className="repllink"><a className="more" href={href('quote')}>{CTA} <LuArrowRight /></a></p>
+    </section>
+    <Cta />
+  </>
+);
 
 function ServicePage({ s }: { s: Service }) {
   const mat: Record<string, (p: Project) => boolean> = {
@@ -526,6 +541,7 @@ const pages: Page[] = [
   { route: 'about', title: 'About Us | MG Flooring Win, Winnipeg', desc: 'MG Flooring Win installs flooring in homes and commercial spaces in Winnipeg, Manitoba.', el: () => <About /> },
   { route: 'services', title: 'Flooring Services Winnipeg | MG Flooring Win', desc: 'Carpet, carpet tile, plank, tile, bathroom and commercial flooring in Winnipeg.', el: () => <Services /> },
   ...live.map((s) => ({ route: 'services/' + s.slug, title: `${s.keywords} | MG Flooring Win`, desc: `${s.summary} ${s.keywords} by MG Flooring Win.`, el: () => <ServicePage s={s} />, photo: s.photo })),
+  { route: 'floor-replacement', title: 'Floor Replacement Winnipeg: Carpet, Hardwood, Laminate, Tile | MG Flooring Win', desc: 'Carpet, hardwood (parquet), laminate and kitchen backsplash tile replacement in Winnipeg, Manitoba.', el: () => <Replacement /> },
   { route: 'projects', title: 'Flooring Projects in Winnipeg | MG Flooring Win', desc: 'Photos of rooms, bathrooms, hallways and commercial floors installed by MG Flooring Win.', el: () => <Projects /> },
   ...projects.map((p) => ({ route: 'projects/' + p.slug, title: `${p.name} | MG Flooring Win Projects`, desc: p.description, el: () => <ProjectPage p={p} />, photo: p.photos[0].slug })),
   { route: 'before-after', title: 'Before & After Flooring | MG Flooring Win', desc: 'Compare a real flooring project before and after installation.', el: () => <BA /> },

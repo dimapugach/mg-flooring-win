@@ -88,6 +88,14 @@ export const services: Service[] = [
   { slug: 'removal-subfloor', name: 'Floor Removal & Subfloor Preparation', confirmed: false, summary: 'Removal, repairs and levelling.', details: ['A flat, sound base for the new floor.'], keywords: 'Subfloor Levelling Winnipeg' },
 ];
 
+// "Floor Replacement" page. Keep only what the company really replaces.
+export const replacement: [string, string][] = [
+  ['Carpet Replacement', 'Swap worn or stained carpet for new carpet. Tell us which rooms, the approximate size and whether stairs are included.'],
+  ['Hardwood and Parquet Floor Replacement', 'Replace an old or damaged wood floor. Photos of the current floor and the room size help us understand the job.'],
+  ['Laminate Floor Replacement', 'Replace laminate that is swollen, chipped or worn. It is worth checking the subfloor for moisture before new boards go in.'],
+  ['Kitchen Backsplash Tile Replacement', 'Replace the tile on your kitchen wall with a new colour or layout. Send photos and measurements of the wall.'],
+];
+
 export type Room = 'Rooms' | 'Bathrooms' | 'Hallways' | 'Commercial';
 export type Material = 'Carpet' | 'Carpet Tile' | 'Plank' | 'Sheet / Tile Look';
 export type Photo = { slug: string; alt: string; room: Room };

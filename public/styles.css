@@ -264,3 +264,4 @@ body.over .top.menu{background:var(--ink)}
 .tiles b{position:absolute;z-index:1;left:clamp(8px,1vw,18px);right:8px;bottom:14px;text-transform:uppercase;letter-spacing:.03em;line-height:1.25;font-size:clamp(.72rem,1.05vw,1.05rem)}
 @media(max-width:899px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:599px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles a{aspect-ratio:1}.tiles b{font-size:.85rem}}
+.repl{margin-bottom:34px}.repl h2{font-size:1.6rem;margin-bottom:8px}.repllink{margin-top:26px;text-align:center;padding:0 18px}.narrow .repllink{text-align:left;padding:0}
