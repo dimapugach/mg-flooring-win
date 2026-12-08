@@ -36,7 +36,7 @@ main section:last-child{margin-bottom:0}
 .burger{display:none;background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer;padding:8px}
 @media(max-width:1279px){
  .burger{display:block}
- .top nav{display:none;position:absolute;top:var(--head);left:0;right:0;max-height:calc(100vh - var(--head) - 64px);overflow:auto;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 24px 28px;background:var(--ink);border-bottom:1px solid #333;font-size:1.05rem}
+ .top nav{display:none;position:absolute;top:var(--head);left:0;right:0;max-height:calc(100vh - var(--head) - 104px);max-height:calc(100dvh - var(--head) - 104px);overflow:auto;overscroll-behavior:contain;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 24px 28px;background:var(--ink);border-bottom:1px solid #333;font-size:1.05rem}
  .top nav.open{display:flex}
 }
 
@@ -164,7 +164,7 @@ tbody th{position:sticky;left:0;background:var(--white);font-weight:600;min-widt
 .topbar{display:flex;justify-content:space-between;gap:12px;padding:6px clamp(16px,2.5vw,32px);background:var(--ink);color:#fff;font-size:.8rem;border-bottom:1px solid #222}
 .topbar a{text-decoration:none}
 body.over .top{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
-body.over .top:has(nav.open){background:var(--ink)}
+body.over .top.menu{background:var(--ink)}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;min-width:0}
 .brand .chip{background:#fff;border-radius:10px;padding:5px 6px;display:flex;flex:none}
 .brand .emblem{height:36px;width:auto}
@@ -174,7 +174,7 @@ body.over .top:has(nav.open){background:var(--ink)}
 .btn:hover{background:#333;border-color:#333;color:#fff}
 .btn.light{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
 
-.hero{position:relative;margin-top:calc(-1 * var(--head));min-height:max(560px,calc(100svh - 30px));display:flex;align-items:center;color:#fff;background:#222}
+.hero{position:relative;margin-top:calc(-1 * var(--head));min-height:560px;min-height:max(560px,calc(100vh - 30px));min-height:max(560px,calc(100svh - 30px));display:flex;align-items:center;color:#fff;background:#222}
 .slides{position:absolute;inset:0;overflow:hidden}
 .slides>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;opacity:0;transition:opacity 1.2s}
 .slides>img.on{opacity:1}

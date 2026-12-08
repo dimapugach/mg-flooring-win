@@ -7,7 +7,7 @@ const preview = document.body.hasAttribute('data-preview');
 // menu
 const burger = $<HTMLButtonElement>('[data-burger]')!;
 const menu = $('[data-nav]')!;
-const setMenu = (open: boolean) => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); };
+const setMenu = (open: boolean) => { menu.classList.toggle('open', open); burger.closest('.top')?.classList.toggle('menu', open); burger.setAttribute('aria-expanded', String(open)); };
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setMenu(false); });
 $('.skip')!.addEventListener('click', (e) => { e.preventDefault(); const m = $('#main')!; m.tabIndex = -1; m.focus(); });
