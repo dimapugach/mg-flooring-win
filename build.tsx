@@ -34,7 +34,7 @@ const full = (slug: string) => `${base}img/${slug}-${img[slug].sizes.at(-1)}.web
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const tel = 'tel:' + co.phone.replace(/[^+\d]/g, '');
 
-const nav: [string, string][] = [['index', 'Home'], ['about', 'About Us'], ['products', 'Products'], ['services', 'Flooring Services'], ['projects', 'Our Projects'], ['before-after', 'Before & After'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['contact', 'Contact Us']];
+const nav: [string, string][] = [['index', 'Home'], ['about', 'About Us'], ['products', 'Products'], ['services', 'Flooring Services'], ['projects', 'Design Ideas'], ['before-after', 'Before & After'], ['reviews', 'Reviews'], ['faq', 'FAQ'], ['contact', 'Contact Us']];
 
 const Brand = () => (
   <a className="brand" href={href('index')}>
@@ -78,7 +78,7 @@ function Footer() {
         <a className="fulllogo" href={href('index')}><img src={`${base}img/logo-full.webp`} width={655} height={420} alt={`${co.name}, flooring installation service, ${co.city}, ${co.region}`} loading="lazy" /></a>
         <div className="cols">
           <div><h3>Services</h3>{live.map((s) => <a key={s.slug} href={href('services/' + s.slug)}>{s.name}</a>)}<a href={href('floor-replacement')}>Floor Replacement</a></div>
-          <div><h3>Explore</h3><a href={href('projects')}>Our Projects</a><a href={href('before-after')}>Before &amp; After</a><a href={href('flooring-comparison')}>Compare Flooring</a><a href={href('estimate')}>Estimate Calculator</a>{showFin && <a href={href('financing')}>Financing</a>}</div>
+          <div><h3>Explore</h3><a href={href('projects')}>Design Ideas</a><a href={href('before-after')}>Before &amp; After</a><a href={href('flooring-comparison')}>Compare Flooring</a><a href={href('estimate')}>Estimate Calculator</a>{showFin && <a href={href('financing')}>Financing</a>}</div>
           <div><h3>Contact Us</h3>{co.phone && <a href={tel}>{co.phone}</a>}{co.email && <a href={'mailto:' + co.email}>{co.email}</a>}<a href={href('quote')}>{CTA}</a><span>{co.serviceArea}</span>{co.hours && <span>{co.hours}</span>}</div>
           <div><h3>Follow Us</h3><Socials /></div>
         </div>
@@ -260,7 +260,7 @@ function Home() {
         <div className="copy">
           <h1>Beautiful Floors.<br />Exceptional Craftsmanship.</h1>
           <p className="sub">Professional Flooring Installation in {co.city}, {co.region}. Transform your space with beautiful flooring and attention to detail.</p>
-          <p className="actions"><a className="btn" href={href('quote')}>{CTA}</a><a className="btn light" href={href('projects')}>Explore Our Projects</a></p>
+          <p className="actions"><a className="btn" href={href('quote')}>{CTA}</a><a className="btn light" href={href('projects')}>See Design Ideas</a></p>
         </div>
       </section>
 
@@ -428,13 +428,11 @@ function ServicePage({ s }: { s: Service }) {
   );
 }
 
-// Empty for now (Dima, 8 Dec 2026): photos to be added later
-const Projects = () => (<><Head title="Our Projects" /><section style={{ minHeight: '60vh', margin: 0, background: 'var(--ink)' }} /></>);
 
 function ProjectPage({ p }: { p: Project }) {
   return (
     <>
-      <Head title={p.name}><a className="more" href={href('projects')}>All projects <LuArrowRight /></a></Head>
+      <Head title={p.name}><a className="more" href={href('projects')}>Design ideas <LuArrowRight /></a></Head>
       <section className="wrap">
         <dl className="facts"><div><dt>Flooring Type</dt><dd>{p.material}</dd></div>{p.location && <div><dt>Location</dt><dd>{p.location}</dd></div>}<div><dt>Status when photographed</dt><dd>{p.inProgress ? 'In progress' : 'Installed'}</dd></div></dl>
         <p className="lead">{p.description}</p>
@@ -454,7 +452,6 @@ const IdeaGrid = ({ k, t, n }: { k: string; t: string; n: number }) => (
 );
 const Ideas = () => (
   <section className="wrap ideas">
-    <h2>Design Ideas by Room</h2>
     <p>Inspiration photos from Unsplash. They are not MG Flooring Win projects and not before-and-after results.</p>
     <nav aria-label="Idea categories">{IDEAS.map(([k, t]) => <a key={k} href={'#ideas-' + k}>{t}</a>)}</nav>
     {IDEAS.map(([k, t, n]) => (
@@ -466,7 +463,9 @@ const Ideas = () => (
     ))}
   </section>
 );
-const BA = () => (<><Head title="Before & After" sub="Same corridor, same viewpoint. The photos are cropped to line up and otherwise show the work as it was." /><section className="wrap narrow"><BeforeAfter /><p><a className="more" href={href('projects/care-corridor')}>View the project <LuArrowRight /></a></p></section><Ideas /><Cta /></>);
+// Stock photos, so the page is not called "Our Projects"
+const Projects = () => (<><Head title="Design Ideas by Room" /><Ideas /><Cta /></>);
+const BA = () => (<><Head title="Before & After" sub="Same corridor, same viewpoint. The photos are cropped to line up and otherwise show the work as it was." /><section className="wrap narrow"><BeforeAfter /><p><a className="more" href={href('projects/care-corridor')}>View the project <LuArrowRight /></a></p></section><Cta /></>);
 
 const ReviewsPage = () => (<><Head title="Customer Reviews" /><section className="wrap"><Reviews /></section><Cta /></>);
 const FaqPage = () => (<><Head title="Frequently Asked Questions" /><section className="wrap narrow"><Faq /></section><Cta /></>);
@@ -566,7 +565,7 @@ const pages: Page[] = [
   ...live.map((s) => ({ route: 'services/' + s.slug, title: `${s.keywords} | MG Flooring Win`, desc: `${s.summary} ${s.keywords} by MG Flooring Win.`, el: () => <ServicePage s={s} />, photo: s.photo })),
   { route: 'products', title: 'Flooring Products Winnipeg | MG Flooring Win', desc: 'Flooring products from MG Flooring Win.', el: () => <Products /> },
   { route: 'floor-replacement', title: 'Floor Replacement Winnipeg: Carpet, Hardwood, Tile | MG Flooring Win', desc: 'Carpet, hardwood (parquet) and kitchen backsplash tile replacement in Winnipeg, Manitoba.', el: () => <Replacement /> },
-  { route: 'projects', title: 'Flooring Projects in Winnipeg | MG Flooring Win', desc: 'Photos of rooms, bathrooms, hallways and commercial floors installed by MG Flooring Win.', el: () => <Projects /> },
+  { route: 'projects', title: 'Flooring Design Ideas by Room | MG Flooring Win', desc: 'Inspiration photos for bathrooms, rooms, hallways, living rooms, basements and kitchen backsplashes.', el: () => <Projects /> },
   ...projects.map((p) => ({ route: 'projects/' + p.slug, title: `${p.name} | MG Flooring Win Projects`, desc: p.description, el: () => <ProjectPage p={p} />, photo: p.photos[0].slug })),
   { route: 'before-after', title: 'Before & After Flooring | MG Flooring Win', desc: 'Compare a real flooring project before and after installation.', el: () => <BA /> },
   { route: 'reviews', title: 'Reviews | MG Flooring Win', desc: 'Read and leave reviews for MG Flooring Win in Winnipeg.', el: () => <ReviewsPage /> },

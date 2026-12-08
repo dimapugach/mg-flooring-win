@@ -54,6 +54,7 @@
 ## Ламинат
 8 декабря 2026 Дима попросил убрать с сайта всё про ламинат. Не добавлять без его просьбы.
 
-## Идеи по комнатам на странице Before & After (8 декабря 2026)
+## Страница Design Ideas, `projects.html` (8 декабря 2026)
+По просьбе Димы идеи по комнатам перенесены сюда с Before & After; «Our Projects» переименован в «Design Ideas», потому что фото стоковые. Вернуть название «Our Projects» только вместе с настоящими фото компании.
 Компонент `Ideas` в `build.tsx`, фото `idea-*` — бесплатные с Unsplash. Это не работы компании: подписи «Ideas, not our projects» не убирать.
 Rooms делится на `idea-wood-*` (паркет) и `idea-carpet-*` (ковёр), подобраны со страницы unsplash.com/photos/a-large-empty-room-with-a-large-window-zfTQuPPJ8Fw.
