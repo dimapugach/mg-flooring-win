@@ -445,7 +445,27 @@ function ProjectPage({ p }: { p: Project }) {
   );
 }
 
-const BA = () => (<><Head title="Before & After" sub="Same corridor, same viewpoint. The photos are cropped to line up and otherwise show the work as it was." /><section className="wrap narrow"><BeforeAfter /><p><a className="more" href={href('projects/care-corridor')}>View the project <LuArrowRight /></a></p></section><Cta /></>);
+// Unsplash photos: ideas only, never presented as company work
+const IDEAS: [string, string, number][] = [['bath', 'Bathrooms', 3], ['room', 'Rooms', 0], ['hall', 'Hallways', 5], ['living', 'Living Rooms', 5], ['basement', 'Basement Open Space', 5], ['backsplash', 'Kitchen Backsplash', 5]];
+const ROOM_FLOORS: [string, string][] = [['wood', 'Rooms with Parquet'], ['carpet', 'Rooms with Carpet']];
+const IdeaGrid = ({ k, t, n }: { k: string; t: string; n: number }) => (
+  <ul>{Array.from({ length: n }, (_, i) => <li key={i}><Pic slug={`idea-${k}-${i + 1}`} alt={`${t} idea ${i + 1}`} sizes="(min-width: 900px) 30vw, 50vw" /></li>)}</ul>
+);
+const Ideas = () => (
+  <section className="wrap ideas">
+    <h2>Design Ideas by Room</h2>
+    <p>Inspiration photos from Unsplash. They are not MG Flooring Win projects and not before-and-after results.</p>
+    <nav aria-label="Idea categories">{IDEAS.map(([k, t]) => <a key={k} href={'#ideas-' + k}>{t}</a>)}</nav>
+    {IDEAS.map(([k, t, n]) => (
+      <div key={k} id={'ideas-' + k}>
+        <h3>{t}</h3>
+        <p className="tag">Ideas, not our projects</p>
+        {k === 'room' ? ROOM_FLOORS.map(([f, ft]) => <React.Fragment key={f}><h4>{ft}</h4><IdeaGrid k={f} t={ft} n={5} /></React.Fragment>) : <IdeaGrid k={k} t={t} n={n} />}
+      </div>
+    ))}
+  </section>
+);
+const BA = () => (<><Head title="Before & After" sub="Same corridor, same viewpoint. The photos are cropped to line up and otherwise show the work as it was." /><section className="wrap narrow"><BeforeAfter /><p><a className="more" href={href('projects/care-corridor')}>View the project <LuArrowRight /></a></p></section><Ideas /><Cta /></>);
 
 const ReviewsPage = () => (<><Head title="Customer Reviews" /><section className="wrap"><Reviews /></section><Cta /></>);
 const FaqPage = () => (<><Head title="Frequently Asked Questions" /><section className="wrap narrow"><Faq /></section><Cta /></>);
