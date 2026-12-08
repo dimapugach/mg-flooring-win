@@ -556,7 +556,7 @@ const pages: Page[] = [
 ];
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-function doc({ title, desc, route, body, photo = 'office-carpet-tile-installation' }: { title: string; desc: string; route: string; body: string; photo?: string }) {
+function doc({ title, desc, route, body, photo }: { title: string; desc: string; route: string; body: string; photo?: string }) {
   const url = SITE && !PREVIEW ? `${SITE}/${route === 'index' ? '' : route + '.html'}` : '';
   const ld = { '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: co.name, areaServed: co.serviceArea, sameAs: [co.instagram, co.facebook], ...(co.phone && { telephone: co.phone }), ...(co.email && { email: co.email }), ...(co.hours && { openingHours: 'Mo-Su 08:00-18:00' }), ...(SITE && { url: SITE, logo: `${SITE}/img/logo-full.webp`, image: `${SITE}/img/office-carpet-tile-installation-1600.webp` }), address: { '@type': 'PostalAddress', ...(co.address && { streetAddress: co.address }), addressLocality: co.city, addressRegion: 'MB', addressCountry: 'CA' } };
   const ga = seo.analyticsId && !PREVIEW ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(seo.analyticsId)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',${JSON.stringify(seo.analyticsId)});</script>` : '';
@@ -565,7 +565,7 @@ function doc({ title, desc, route, body, photo = 'office-carpet-tile-installatio
 <title>${esc(PREVIEW ? 'MG Flooring Win Website' : title)}</title>${PREVIEW ? '\n<meta name="claude:search" content="Draft website for MG Flooring Win, a Winnipeg flooring installer. Browse services and project photos, drag a before and after slider, compare materials and try the quote form. Black and white design with serif headings.">' : ''}
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_CA"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-${url ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/${photo}-${img[photo].sizes.at(-1)}.webp">` : ''}
+${url ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/${photo ? `${photo}-${img[photo].sizes.at(-1)}.webp` : 'share-main.jpg'}">${photo ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'}` : ''}
 ${seo.googleVerification ? `<meta name="google-site-verification" content="${esc(seo.googleVerification)}">` : ''}
 <meta name="theme-color" content="#070707">
 <link rel="icon" href="${base}img/favicon.png"><link rel="apple-touch-icon" href="${base}img/favicon.png">
