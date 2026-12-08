@@ -37,8 +37,28 @@ if (slides) {
     pics.forEach((p, k) => p.classList.toggle('on', k === i));
     dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
   };
-  let timer = calm ? 0 : window.setInterval(() => go(i + 1), 6000);
-  dots.forEach((d, k) => d.addEventListener('click', () => { clearInterval(timer); go(k); }));
+  const auto = () => (calm ? 0 : window.setInterval(() => go(i + 1), 6000));
+  let timer = auto();
+  const pick = (n: number) => { clearInterval(timer); go(n); timer = auto(); }; // a manual change restarts the countdown
+  dots.forEach((d, k) => d.addEventListener('click', () => pick(k)));
+
+  // swipe sideways, or click / tap: left third goes back, the rest goes forward
+  const hero = slides.closest<HTMLElement>('.hero')!;
+  let start: { x: number; y: number } | null = null;
+  hero.addEventListener('pointerdown', (e) => {
+    start = e.button === 0 && !(e.target as Element).closest('a,button') ? { x: e.clientX, y: e.clientY } : null;
+  });
+  hero.addEventListener('pointercancel', () => (start = null)); // the page is scrolling
+  hero.addEventListener('pointerup', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pick(i + (dx < 0 ? 1 : -1));
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      const r = hero.getBoundingClientRect();
+      pick(i + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+    }
+  });
 }
 
 // before / after
