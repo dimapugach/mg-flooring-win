@@ -7,7 +7,7 @@
 2. Залейте проект в GitHub и импортируйте в Vercel (Framework: Other). Настройки уже в `vercel.json`.
 
 ## Заявки: Google Таблица и письмо на Gmail
-1. Создайте Google Таблицу в том аккаунте, куда должны приходить письма.
+1. Создайте Google Таблицу. Адрес для писем задан в начале скрипта (`TO_`).
 2. Расширения → Apps Script, вставьте `google/quote-form.gs`, сохраните, нажмите Run и разрешите доступ.
 3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone. Скопируйте адрес.
 4. В Vercel: Settings → Environment Variables → `SHEETS_WEBHOOK_URL` = этот адрес, затем Redeploy.

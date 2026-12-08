@@ -1,11 +1,12 @@
 /** @OnlyCurrentDoc */
-// MG Flooring Win: saves website requests into this Google Sheet and emails them to you.
+// MG Flooring Win: saves website requests into this Google Sheet and emails them.
 // Setup: open your Google Sheet > Extensions > Apps Script > paste this > Save > Run > Deploy.
-// The email goes to the Google account that owns this script.
+// Each request is emailed to the address below.
+const TO_ = 'mgflooringwin@gmail.com';
 
 // Press "Run" once to give permission and check that everything works.
 function test() {
-  save_({ kind: 'quote', name: 'Test Request', phone: '204-000-0000', email: Session.getEffectiveUser().getEmail(), flooring: 'Carpet', description: 'This is a test. You can delete this row.' });
+  save_({ kind: 'quote', name: 'Test Request', phone: '204-000-0000', email: TO_, flooring: 'Carpet', description: 'This is a test. You can delete this row.' });
 }
 
 // The website sends each request here.
@@ -47,7 +48,7 @@ function save_(data) {
   // The row is already saved, so a failed email does not lose the request.
   try {
     MailApp.sendEmail({
-      to: Session.getEffectiveUser().getEmail(),
+      to: TO_,
       replyTo: data.email,
       subject: 'MG Flooring: ' + type.toLowerCase() + ' from ' + String(data.name).replace(/\s+/g, ' '),
       body: KEYS_.filter(function (k) { return data[k]; }).map(function (k) { return HEAD_[KEYS_.indexOf(k) + 2] + ': ' + data[k]; }).join('\n'),
