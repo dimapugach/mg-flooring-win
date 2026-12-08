@@ -442,7 +442,7 @@ function ProjectPage({ p }: { p: Project }) {
 }
 
 // Unsplash photos: ideas only, never presented as company work
-const IDEAS: [string, string, number][] = [['bath', 'Bathrooms', 3], ['room', 'Rooms', 0], ['hall', 'Hallways', 5], ['living', 'Living Rooms', 5], ['basement', 'Basement Open Space', 5], ['backsplash', 'Kitchen Backsplash', 5]];
+const IDEAS: [string, string, number][] = [['bath', 'Bathrooms', 3], ['room', 'Rooms', 0], ['hall', 'Hallways', 5], ['living', 'Living Rooms', 5], ['basement', 'Basement Open Space', 4], ['backsplash', 'Kitchen Backsplash', 5]];
 const ROOM_FLOORS: [string, string][] = [['wood', 'Rooms with Parquet'], ['carpet', 'Rooms with Carpet']];
 const IdeaGrid = ({ k, t, n }: { k: string; t: string; n: number }) => (
   <ul>{Array.from({ length: n }, (_, i) => <li key={i}><Pic slug={`idea-${k}-${i + 1}`} alt={`${t} idea ${i + 1}`} sizes="(min-width: 900px) 30vw, 50vw" /></li>)}</ul>
@@ -456,6 +456,7 @@ const Ideas = ({ title }: { title?: string }) => (
       <div key={k} id={'ideas-' + k}>
         <h3>{t}</h3>
         {k === 'room' ? ROOM_FLOORS.map(([f, ft]) => <React.Fragment key={f}><h4>{ft}</h4><IdeaGrid k={f} t={ft} n={5} /></React.Fragment>) : <IdeaGrid k={k} t={t} n={n} />}
+        {k === 'basement' && <><h4>Basement with Carpet</h4><IdeaGrid k="bcarpet" t="Basement with carpet" n={4} /></>}
       </div>
     ))}
   </section>
