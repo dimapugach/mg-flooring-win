@@ -220,7 +220,6 @@ function QuoteForm({ short = false }: { short?: boolean }) {
 // ---------------- pages ----------------
 const altOf = (slug: string) => projects.flatMap((p) => p.photos).find((p) => p.slug === slug)?.alt || heroAlt[slug] || '';
 
-const MOSAIC = ['living-room-carpet-fireplace', 'room-grey-plank-flooring-patio-door', 'bathroom-stone-look-flooring', 'office-carpet-tile-installation', 'commercial-herringbone-carpet-tile-open-space', 'entry-carpet-curved-transition'];
 
 // slowly moving strip: brands when the owner lists them, floor types until then
 function Marquee() {
@@ -298,9 +297,7 @@ function Home() {
 
       <section className="wrap clients"><H2>Hear From Our Clients</H2><Reviews /></section>
 
-      <section className="inspired">
-        {MOSAIC.map((x, i) => <a key={x} href={href('projects')}><Pic slug={x} alt={altOf(x)} sizes="(min-width: 900px) 40vw, 50vw" />{i === 1 && <span>Feeling Inspired?</span>}</a>)}
-      </section>
+      <div className="ideas-dark"><Ideas title="Design Ideas by Room" /></div>
 
       <section className="wrap split visit">
         <div>
@@ -450,21 +447,21 @@ const ROOM_FLOORS: [string, string][] = [['wood', 'Rooms with Parquet'], ['carpe
 const IdeaGrid = ({ k, t, n }: { k: string; t: string; n: number }) => (
   <ul>{Array.from({ length: n }, (_, i) => <li key={i}><Pic slug={`idea-${k}-${i + 1}`} alt={`${t} idea ${i + 1}`} sizes="(min-width: 900px) 30vw, 50vw" /></li>)}</ul>
 );
-const Ideas = () => (
+const Ideas = ({ title }: { title?: string }) => (
   <section className="wrap ideas">
+    {title && <h2>{title}</h2>}
     <p>Inspiration photos from Unsplash. They are not MG Flooring Win projects and not before-and-after results.</p>
     <nav aria-label="Idea categories">{IDEAS.map(([k, t]) => <a key={k} href={'#ideas-' + k}>{t}</a>)}</nav>
     {IDEAS.map(([k, t, n]) => (
       <div key={k} id={'ideas-' + k}>
         <h3>{t}</h3>
-        <p className="tag">Ideas, not our projects</p>
         {k === 'room' ? ROOM_FLOORS.map(([f, ft]) => <React.Fragment key={f}><h4>{ft}</h4><IdeaGrid k={f} t={ft} n={5} /></React.Fragment>) : <IdeaGrid k={k} t={t} n={n} />}
       </div>
     ))}
   </section>
 );
 // Stock photos, so the page is not called "Our Projects"
-const Projects = () => (<><Head title="Design Ideas by Room" /><Ideas /><Cta /></>);
+const Projects = () => (<><Head title="Design Ideas by Room" /><div className="ideas-dark flush"><Ideas /></div><Cta /></>);
 const BA = () => (<><Head title="Before & After" sub="Same corridor, same viewpoint. The photos are cropped to line up and otherwise show the work as it was." /><section className="wrap narrow"><BeforeAfter /><p><a className="more" href={href('projects/care-corridor')}>View the project <LuArrowRight /></a></p></section><Cta /></>);
 
 const ReviewsPage = () => (<><Head title="Customer Reviews" /><section className="wrap"><Reviews /></section><Cta /></>);

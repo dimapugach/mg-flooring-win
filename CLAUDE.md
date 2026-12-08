@@ -56,5 +56,5 @@
 
 ## Страница Design Ideas, `projects.html` (8 декабря 2026)
 По просьбе Димы идеи по комнатам перенесены сюда с Before & After; «Our Projects» переименован в «Design Ideas», потому что фото стоковые. Вернуть название «Our Projects» только вместе с настоящими фото компании.
-Компонент `Ideas` в `build.tsx`, фото `idea-*` — бесплатные с Unsplash. Это не работы компании: подписи «Ideas, not our projects» не убирать.
+Компонент `Ideas` в `build.tsx`, фото `idea-*` — бесплатные с Unsplash. Это не работы компании: по просьбе Димы подписи под категориями убраны, но строку под заголовком (фото с Unsplash, не наши работы) не убирать. Эта же галерея на чёрном фоне стоит на главной вместо блока «Feeling Inspired?».
 Rooms делится на `idea-wood-*` (паркет) и `idea-carpet-*` (ковёр), подобраны со страницы unsplash.com/photos/a-large-empty-room-with-a-large-window-zfTQuPPJ8Fw.
