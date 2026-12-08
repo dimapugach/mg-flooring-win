@@ -59,7 +59,7 @@ export const services: Service[] = [
     keywords: 'Carpet Tile Installation Winnipeg' },
   { slug: 'plank-flooring', name: 'Plank Flooring Installation', confirmed: true, photo: 'room-grey-plank-flooring-patio-door',
     summary: 'Wood-look plank floors for kitchens, rooms and hallways.',
-    details: ['Wood-look planks give the appearance of timber with simple day-to-day care.', 'Plank direction and seam stagger are planned around the room and its doorways.', 'Ask which product fits your space. Moisture resistance differs between vinyl and laminate.'],
+    details: ['Wood-look planks give the appearance of timber with simple day-to-day care.', 'Plank direction and seam stagger are planned around the room and its doorways.', 'Ask which product fits your space. Moisture resistance differs between products.'],
     keywords: 'Plank Flooring Installation Winnipeg' },
   { slug: 'tile', name: 'Tile Installation', confirmed: true, photo: 'tile-grey-kitchen-backsplash',
     summary: 'Wall tile for kitchen backsplashes.',
@@ -82,7 +82,6 @@ export const services: Service[] = [
   { slug: 'hardwood', name: 'Hardwood Flooring Installation', confirmed: false, summary: 'Solid hardwood floors.', details: ['Solid wood that can be sanded and refinished.'], keywords: 'Hardwood Flooring Winnipeg' },
   { slug: 'engineered-hardwood', name: 'Engineered Hardwood', confirmed: false, summary: 'A real wood surface on a layered core.', details: ['More dimensionally stable than solid wood.'], keywords: 'Engineered Hardwood Winnipeg' },
   { slug: 'vinyl', name: 'Luxury Vinyl & SPC Flooring', confirmed: false, summary: 'Water-resistant vinyl plank and tile.', details: ['A practical choice for kitchens and basements.'], keywords: 'Vinyl Flooring Winnipeg' },
-  { slug: 'laminate', name: 'Laminate Flooring', confirmed: false, summary: 'Wood-look laminate.', details: ['A budget-friendly wood look.'], keywords: 'Laminate Flooring Winnipeg' },
   { slug: 'stairs', name: 'Staircase Renovation', confirmed: false, summary: 'New surfaces for stairs.', details: ['Treads, risers and nosing.'], keywords: 'Stair Flooring Winnipeg' },
   { slug: 'refinishing', name: 'Hardwood Sanding & Refinishing', confirmed: false, summary: 'Restore existing hardwood.', details: ['Sanding, staining and sealing.'], keywords: 'Hardwood Refinishing Winnipeg' },
   { slug: 'removal-subfloor', name: 'Floor Removal & Subfloor Preparation', confirmed: false, summary: 'Removal, repairs and levelling.', details: ['A flat, sound base for the new floor.'], keywords: 'Subfloor Levelling Winnipeg' },
@@ -92,7 +91,6 @@ export const services: Service[] = [
 export const replacement: [string, string][] = [
   ['Carpet Replacement', 'Swap worn or stained carpet for new carpet. Tell us which rooms, the approximate size and whether stairs are included.'],
   ['Hardwood and Parquet Floor Replacement', 'Replace an old or damaged wood floor. Photos of the current floor and the room size help us understand the job.'],
-  ['Laminate Floor Replacement', 'Replace laminate that is swollen, chipped or worn. It is worth checking the subfloor for moisture before new boards go in.'],
   ['Kitchen Backsplash Tile Replacement', 'Replace the tile on your kitchen wall with a new colour or layout. Send photos and measurements of the wall.'],
 ];
 

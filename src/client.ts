@@ -147,7 +147,6 @@ if (helper) {
       { n: 'Solid Hardwood', cost: 3, wet: false, pet: 0, rooms: ['living', 'hall'] },
       { n: 'Engineered Hardwood', cost: 3, wet: false, pet: 0, rooms: ['living', 'kitchen'] },
       { n: 'Luxury or SPC Vinyl', cost: 2, wet: true, pet: 2, rooms: ['living', 'kitchen', 'bathroom', 'basement', 'hall', 'office'] },
-      { n: 'Laminate', cost: 1, wet: false, pet: 1, rooms: ['living', 'hall', 'office'] },
       { n: 'Tile', cost: 3, wet: true, pet: 2, rooms: ['kitchen', 'bathroom', 'basement', 'hall'] },
       { n: 'Carpet or Carpet Tile', cost: 1, wet: false, pet: 0, rooms: ['living', 'basement', 'office'] },
     ];
