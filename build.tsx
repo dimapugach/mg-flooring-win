@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { LuPhone, LuInstagram, LuFacebook, LuMenu, LuMessageCircle, LuFileText, LuRuler, LuHammer, LuCircleCheck, LuMapPin, LuStar, LuArrowRight, LuMail, LuClock, LuArrowUp, LuShieldCheck, LuZap, LuCreditCard, LuBadgeCheck, LuHandCoins, LuMousePointerClick, LuListChecks } from 'react-icons/lu';
+import { LuPhone, LuInstagram, LuFacebook, LuMenu, LuFileText, LuRuler, LuHammer, LuCircleCheck, LuMapPin, LuStar, LuArrowRight, LuMail, LuClock, LuArrowUp, LuShieldCheck, LuZap, LuCreditCard, LuBadgeCheck, LuHandCoins, LuMousePointerClick, LuListChecks } from 'react-icons/lu';
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -92,7 +92,6 @@ const MobileBar = () => (
   <div className="mbar">
     {co.phone && <a href={tel}><LuPhone /> Call Now</a>}
     <a className="main" href={href('quote')}><LuFileText /> Request Quote</a>
-    <a href={co.messenger || co.facebook} {...ext}><LuMessageCircle /> {co.messenger ? 'Messenger' : 'Facebook'}</a>
   </div>
 );
 
