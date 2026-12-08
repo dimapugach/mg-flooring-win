@@ -522,7 +522,7 @@ const NotFound = () => (<><Head title="Page not found" sub="That page does not e
 // ---------------- build ----------------
 type Page = { route: string; title: string; desc: string; el: () => React.ReactNode; photo?: string };
 const pages: Page[] = [
-  { route: 'index', title: 'Flooring Installation Winnipeg | MG Flooring Win', desc: 'Carpet, carpet tile, plank flooring and tile installation in Winnipeg, Manitoba. See real project photos and request a quote.', el: () => <Home /> },
+  { route: 'index', title: 'Flooring Installation Winnipeg | MG Flooring Win', desc: 'Carpet, carpet tile, plank flooring and kitchen backsplash tile installation in Winnipeg, Manitoba. See real project photos and request a quote.', el: () => <Home /> },
   { route: 'about', title: 'About Us | MG Flooring Win, Winnipeg', desc: 'MG Flooring Win installs flooring in homes and commercial spaces in Winnipeg, Manitoba.', el: () => <About /> },
   { route: 'services', title: 'Flooring Services Winnipeg | MG Flooring Win', desc: 'Carpet, carpet tile, plank, tile, bathroom and commercial flooring in Winnipeg.', el: () => <Services /> },
   ...live.map((s) => ({ route: 'services/' + s.slug, title: `${s.keywords} | MG Flooring Win`, desc: `${s.summary} ${s.keywords} by MG Flooring Win.`, el: () => <ServicePage s={s} />, photo: s.photo })),

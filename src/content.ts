@@ -62,15 +62,13 @@ export const services: Service[] = [
     details: ['Wood-look planks give the appearance of timber with simple day-to-day care.', 'Plank direction and seam stagger are planned around the room and its doorways.', 'Ask which product fits your space. Moisture resistance differs between vinyl and laminate.'],
     keywords: 'Plank Flooring Installation Winnipeg' },
   { slug: 'tile', name: 'Tile Installation', confirmed: true, photo: 'tile-grey-kitchen-backsplash',
-    summary: 'Tile for kitchen backsplashes and bathroom walls.',
-    details: ['Tile gives kitchens and bathrooms a surface that is easy to wipe clean.', 'Brick, stacked and vertical layouts change the look of the same tile.', 'Send us photos and measurements of the area you want tiled.'],
-    keywords: 'Tile Installation Winnipeg',
+    summary: 'Wall tile for kitchen backsplashes.',
+    details: ['A tile backsplash gives the kitchen wall a surface that is easy to wipe clean.', 'Brick, stacked and vertical layouts change the look of the same tile.', 'Send us photos and measurements of the kitchen wall you want tiled.'],
+    keywords: 'Kitchen Backsplash Tile Installation Winnipeg',
     // supplier/style pictures, not company jobs: replace with real project photos when available
     examples: [
       { slug: 'tile-grey-kitchen-backsplash', alt: 'Grey rectangular wall tile behind a kitchen sink' },
       { slug: 'tile-white-kitchen-range-wall', alt: 'Glossy white tile wall behind a kitchen range' },
-      { slug: 'tile-brick-backsplash-sink', alt: 'Grey brick-look tile behind a bathroom basin' },
-      { slug: 'tile-grey-vertical-bathroom-wall', alt: 'Glossy grey vertical tile behind a stone sink' },
     ] },
   { slug: 'bathroom-flooring', name: 'Bathroom Flooring', confirmed: true, photo: 'bathroom-marble-look-flooring-installation',
     summary: 'Wood, stone and marble looks for bathrooms.',
