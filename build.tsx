@@ -428,7 +428,8 @@ function ServicePage({ s }: { s: Service }) {
   );
 }
 
-const Projects = () => (<><Head title="Our Projects" sub="Real work, photographed on site. Tap a photo to view it full screen." /><section className="wrap"><Gallery list={projects} filters /></section><Cta /></>);
+// Empty for now (Dima, 8 Dec 2026): photos to be added later
+const Projects = () => (<><Head title="Our Projects" /><section style={{ minHeight: '60vh', margin: 0, background: 'var(--ink)' }} /></>);
 
 function ProjectPage({ p }: { p: Project }) {
   return (
