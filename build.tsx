@@ -7,7 +7,7 @@ import ts from 'typescript';
 import images from './src/images.json';
 import { company as co, seo, heroSlides, heroAlt, ownerPhoto, services, projects, reviews, pricing, faq, brands, financing, type Project, type Service } from './src/content';
 
-const PREVIEW = process.env.PREVIEW === '1';
+const PREVIEW = process.env.PREVIEW === '1' || process.argv.includes('--preview'); // the flag also works on Windows
 const OUT = PREVIEW ? 'dist-preview' : 'dist';
 const SITE = (process.env.SITE_URL || seo.siteUrl || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/$/, '');
 const live = services.filter((s) => s.confirmed);
@@ -205,7 +205,6 @@ function QuoteForm({ short = false }: { short?: boolean }) {
         <Field p={p} name="flooring" label="Flooring Type"><option value="">Not sure yet</option>{pricing.types.map((t) => <option key={t.id}>{t.label}</option>)}<option>Other</option></Field>
         <Field p={p} name="sqft" label="Approximate Square Footage" type="number" />
         <Field p={p} name="budget" label="Estimated Budget" />
-        <Field p={p} name="start" label="Preferred Start Date" type="date" />
       </>}
       <Field p={p} name="description" label={short ? 'Message' : 'Project Description'} type="textarea" required={short} wide />
       {!short && <label className="wide" htmlFor="q-photos"><span>Upload Project Photos (up to 5)</span><input id="q-photos" name="photos" type="file" accept="image/*" multiple /></label>}
@@ -517,7 +516,7 @@ function Contact() {
   );
 }
 
-const Privacy = () => (<><Head title="Privacy" /><section className="wrap narrow"><p>When you send a form, we receive the details and photos you enter. We use them to reply to your request and prepare a quote, and we do not sell them. Email delivery and website hosting providers process this data for us.</p><p>To ask what we hold about you, or to have it deleted, contact us{co.email ? ' at ' + co.email : ' through our Facebook page'}.</p></section></>);
+const Privacy = () => (<><Head title="Privacy" /><section className="wrap narrow"><p>When you send a form, we receive the details and photos you enter. We use them to reply to your request and prepare a quote, and we do not sell them. Email, spreadsheet and website hosting providers process this data for us.</p><p>To ask what we hold about you, or to have it deleted, contact us{co.email ? ' at ' + co.email : ' through our Facebook page'}.</p></section></>);
 const NotFound = () => (<><Head title="Page not found" sub="That page does not exist." /><section className="wrap"><a className="btn" href={href('index')}>Go to the home page</a></section></>);
 
 // ---------------- build ----------------
