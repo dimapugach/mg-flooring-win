@@ -66,3 +66,6 @@ Rooms делится на `idea-wood-*` (паркет) и `idea-carpet-*` (ко�
 ## Bathroom Flooring (8 декабря 2026)
 По просьбе Димы на странице услуги стоковые фото с серым полом (Unsplash, `bath-grey-*`) с пометкой «not MG Flooring Win projects». Позже Дима поменял и карточку услуги (главная и Flooring Services) на `bath-grey-1`.
 То же на странице Plank Flooring (`plank-ex-*`). Настоящие фото компании остаются в `projects` в `src/content.ts`, их можно вернуть.
+
+## Логотип (9 декабря 2026)
+По просьбе Димы в шапке теперь «кубик» из досок (`logo-mark-96.webp`), а в футере в белой плашке кубик стоит вместо эмблемы MG, надпись под ним прежняя (`logo-footer.webp`). Старые `logo-emblem.webp` и `logo-full.webp` лежат в `public/img`, иконка вкладки и картинка для ссылок не менялись.

@@ -38,7 +38,7 @@ const nav: [string, string][] = [['index', 'Home'], ['about', 'About Us'], ['pro
 
 const Brand = () => (
   <a className="brand" href={href('index')}>
-    <span className="chip"><img className="emblem" src={`${base}img/logo-emblem.webp`} width={322} height={168} alt="" /></span>
+    <img className="mark" src={`${base}img/logo-mark-96.webp`} width={46} height={46} alt="" />
     <span className="wordmark">{co.name}</span>
   </a>
 );
@@ -75,7 +75,7 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <a className="fulllogo" href={href('index')}><img src={`${base}img/logo-full.webp`} width={655} height={420} alt={`${co.name}, flooring installation service, ${co.city}, ${co.region}`} loading="lazy" /></a>
+        <a className="fulllogo" href={href('index')}><img src={`${base}img/logo-footer.webp`} width={655} height={392} alt={`${co.name}, flooring installation service, ${co.city}, ${co.region}`} loading="lazy" /></a>
         <div className="cols">
           <div><h3>Services</h3>{live.map((s) => <a key={s.slug} href={href('services/' + s.slug)}>{s.name}</a>)}<a href={href('floor-replacement')}>Floor Replacement</a></div>
           <div><h3>Explore</h3><a href={href('projects')}>Design Ideas</a><a href={href('before-after')}>Before &amp; After</a><a href={href('flooring-comparison')}>Compare Flooring</a><a href={href('estimate')}>Estimate Calculator</a>{showFin && <a href={href('financing')}>Financing</a>}</div>
