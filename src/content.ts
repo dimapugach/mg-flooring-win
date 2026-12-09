@@ -9,7 +9,7 @@ export const company = {
   region: 'Manitoba',
   phone: '(204) 995-1308', // from the Facebook page
   email: 'mgflooringwin@gmail.com',
-  address: '',          // leave empty if there is no public office
+  address: '29 Alison Ave, La Salle, MB R0G 0A2',
   hours: 'Monday to Sunday, 8:00 AM - 6:00 PM',
   serviceArea: 'Winnipeg, Manitoba',
   freeEstimates: false, // true -> buttons say "Get a Free Quote"
