@@ -279,3 +279,4 @@ body.over .top.menu{background:var(--ink)}
 .ideas-dark.flush{margin-top:0;padding-top:0}.ideas-dark.flush .ideas{margin-top:-32px;position:relative}
 .stack .stocknote{font-size:.8rem;color:var(--grey);text-align:center;margin:0}
 .brand .mark{width:46px;height:46px;border-radius:8px;flex:none;display:block}
+.brand .wordmark-img{width:min(240px,48vw);height:auto;display:block}
