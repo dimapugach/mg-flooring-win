@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { LuPhone, LuInstagram, LuFacebook, LuMenu, LuFileText, LuRuler, LuHammer, LuCircleCheck, LuMapPin, LuStar, LuArrowRight, LuMail, LuClock, LuArrowUp, LuShieldCheck, LuZap, LuCreditCard, LuBadgeCheck, LuHandCoins, LuMousePointerClick, LuListChecks } from 'react-icons/lu';
+import { LuPhone, LuInstagram, LuFacebook, LuMenu, LuFileText, LuRuler, LuHammer, LuCircleCheck, LuMapPin, LuStar, LuArrowRight, LuMail, LuClock, LuArrowUp, LuShieldCheck, LuZap, LuCreditCard, LuBadgeCheck, LuHandCoins, LuMousePointerClick, LuListChecks, LuMessageCircle, LuX, LuSend } from 'react-icons/lu';
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -92,6 +92,30 @@ const MobileBar = () => (
   <div className="mbar">
     {co.phone && <a href={tel}><LuPhone /> Call Now</a>}
     <a className="main" href={href('quote')}><LuFileText /> Request Quote</a>
+  </div>
+);
+
+const ChatWidget = () => (
+  <div className="chat" data-chat>
+    <p className="chat-teaser" data-chat-teaser hidden><span>Have a question? Send us a message.</span><button type="button" aria-label="Dismiss" data-chat-dismiss><LuX /></button></p>
+    <section className="chat-panel" id="chat-panel" role="dialog" aria-label="Send us a message" hidden>
+      <div className="chat-head"><strong>Send us a message</strong><button type="button" aria-label="Close" data-chat-close><LuX /></button></div>
+      <div className="chat-body">
+        <p className="chat-said">Hello! Leave your message and your contact details, and we will reply to you by email.</p>
+        <form className="chat-form" data-quote data-ok="Message sent. We will reply to you by email." action="/api/quote" method="post" encType="multipart/form-data">
+          <input type="hidden" name="kind" value="contact" />
+          <label className="hp" aria-hidden="true">Leave this empty<input name="company_website" tabIndex={-1} autoComplete="off" /></label>
+          <label><span>Your name *</span><input name="name" autoComplete="name" required maxLength={200} /></label>
+          <label><span>Email *</span><input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
+          <label><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={60} /></label>
+          <label><span>Message *</span><textarea name="description" rows={3} required maxLength={3000} placeholder="Type your message" /></label>
+          <label className="check"><input type="checkbox" name="consent" value="yes" required /><span>I agree that {co.name} may use these details to reply to me. <a href={href('privacy')}>Privacy</a></span></label>
+          <button className="btn" type="submit"><LuSend /> Send</button>
+          <p className="status" role="status" aria-live="polite" />
+        </form>
+      </div>
+    </section>
+    <button className="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Send us a message" data-chat-toggle><LuMessageCircle /></button>
   </div>
 );
 
@@ -598,7 +622,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('public', OUT, { recursive: true });
 const js = ts.transpileModule(fs.readFileSync('src/client.ts', 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.None } }).outputText;
 fs.writeFileSync(path.join(OUT, 'app.js'), js);
-const shell = (inner: React.ReactNode) => renderToStaticMarkup(<><a className="skip" href="#main">Skip to content</a><Header /><main id="main">{inner}</main><Footer /><a className="totop" href={href('index')} aria-label="Back to the top of the home page" data-top hidden><LuArrowUp /></a><MobileBar /></>);
+const shell = (inner: React.ReactNode) => renderToStaticMarkup(<><a className="skip" href="#main">Skip to content</a><Header /><main id="main">{inner}</main><Footer /><a className="totop" href={href('index')} aria-label="Back to the top of the home page" data-top hidden><LuArrowUp /></a><MobileBar /><ChatWidget /></>);
 
 if (PREVIEW) {
   base = '';

@@ -246,7 +246,7 @@ $$<HTMLFormElement>('[data-quote]').forEach((form) => {
       if (!res.ok || json.ok !== true) throw new Error(json.error || 'Your request was not sent. Please contact us on Facebook.');
       form.reset();
       try { sessionStorage.removeItem('estimate'); } catch {}
-      say('Request received. We will be in touch.', 'ok');
+      say(form.dataset.ok || 'Request received. We will be in touch.', 'ok');
     } catch (err) {
       say((err as Error).message, 'err');
     } finally {
@@ -254,6 +254,27 @@ $$<HTMLFormElement>('[data-quote]').forEach((form) => {
     }
   });
 });
+
+// chat bubble: opens a small message form that goes to the same email as the quote form
+{
+  const box = $('[data-chat]');
+  if (box) {
+    const panel = $('#chat-panel', box)!;
+    const toggle = $<HTMLButtonElement>('[data-chat-toggle]', box)!;
+    const teaser = $('[data-chat-teaser]', box)!;
+    const set = (open: boolean) => {
+      panel.hidden = !open; teaser.hidden = true;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) $<HTMLInputElement>('input[name="name"]', panel)?.focus(); else toggle.focus();
+    };
+    toggle.addEventListener('click', () => set(panel.hidden));
+    $('[data-chat-close]', box)!.addEventListener('click', () => set(false));
+    $('[data-chat-dismiss]', box)!.addEventListener('click', () => { teaser.hidden = true; try { sessionStorage.setItem('chat-teaser', '1'); } catch {} });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false); });
+    let seen = false; try { seen = sessionStorage.getItem('chat-teaser') === '1'; } catch {}
+    if (!seen && !preview) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; try { sessionStorage.setItem('chat-teaser', '1'); } catch {} } }, 8000);
+  }
+}
 
 // gentle reveal for sections below the first screen, and a light parallax
 if (!calm && 'IntersectionObserver' in window && !preview) {
