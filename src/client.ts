@@ -247,6 +247,7 @@ $$<HTMLFormElement>('[data-quote]').forEach((form) => {
       form.reset();
       try { sessionStorage.removeItem('estimate'); } catch {}
       say(form.dataset.ok || 'Request received. We will be in touch.', 'ok');
+      form.dispatchEvent(new Event('sent'));
     } catch (err) {
       say((err as Error).message, 'err');
     } finally {
@@ -267,10 +268,18 @@ $$<HTMLFormElement>('[data-quote]').forEach((form) => {
       toggle.setAttribute('aria-expanded', String(open));
       if (open) $<HTMLInputElement>('input[name="name"]', panel)?.focus(); else toggle.focus();
     };
+    const pop = $('[data-chat-pop]', box)!;
+    const closePop = () => { pop.hidden = true; toggle.focus(); };
+    $('form', panel)!.addEventListener('sent', () => {
+      set(false); $('.status', panel)!.textContent = ''; pop.hidden = false;
+      $<HTMLButtonElement>('[data-chat-pop-close]', pop)!.focus();
+    });
+    $('[data-chat-pop-close]', pop)!.addEventListener('click', closePop);
+    pop.addEventListener('click', (e) => { if (e.target === pop) closePop(); });
     toggle.addEventListener('click', () => set(panel.hidden));
     $('[data-chat-close]', box)!.addEventListener('click', () => set(false));
     $('[data-chat-dismiss]', box)!.addEventListener('click', () => { teaser.hidden = true; try { sessionStorage.setItem('chat-teaser', '1'); } catch {} });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false); });
+    addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!pop.hidden) closePop(); else if (!panel.hidden) set(false); });
     let seen = false; try { seen = sessionStorage.getItem('chat-teaser') === '1'; } catch {}
     if (!seen && !preview) setTimeout(() => { if (panel.hidden) { teaser.hidden = false; try { sessionStorage.setItem('chat-teaser', '1'); } catch {} } }, 8000);
   }

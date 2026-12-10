@@ -103,18 +103,26 @@ const ChatWidget = () => (
       <div className="chat-body">
         <p className="chat-said">Hello! Leave your message and your contact details, and we will reply to you by email.</p>
         <form className="chat-form" data-quote data-ok="Message sent. We will reply to you by email." action="/api/quote" method="post" encType="multipart/form-data">
-          <input type="hidden" name="kind" value="contact" />
+          <input type="hidden" name="kind" value="chat" />
           <label className="hp" aria-hidden="true">Leave this empty<input name="company_website" tabIndex={-1} autoComplete="off" /></label>
           <label><span>Your name *</span><input name="name" autoComplete="name" required maxLength={200} /></label>
           <label><span>Email *</span><input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
           <label><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={60} /></label>
           <label><span>Message *</span><textarea name="description" rows={3} required maxLength={3000} placeholder="Type your message" /></label>
-          <label className="check"><input type="checkbox" name="consent" value="yes" required /><span>I agree that {co.name} may use these details to reply to me. <a href={href('privacy')}>Privacy</a></span></label>
           <button className="btn" type="submit"><LuSend /> Send</button>
+          <p className="chat-note">We use your details only to reply to you. <a href={href('privacy')}>Privacy</a></p>
           <p className="status" role="status" aria-live="polite" />
         </form>
       </div>
     </section>
+    <div className="chat-pop" data-chat-pop hidden>
+      <div className="chat-pop-box" role="alertdialog" aria-labelledby="chat-pop-title" aria-describedby="chat-pop-text">
+        <LuCircleCheck className="chat-pop-icon" />
+        <h3 id="chat-pop-title">Your message has been sent</h3>
+        <p id="chat-pop-text">Thank you! We will reply to you by email.</p>
+        <button className="btn" type="button" data-chat-pop-close>OK</button>
+      </div>
+    </div>
     <button className="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Send us a message" data-chat-toggle><LuMessageCircle /></button>
   </div>
 );

@@ -300,3 +300,10 @@ body.over .top.menu{background:var(--ink)}
 .chat-form .status:empty{display:none}
 .totop{bottom:88px}
 @media(max-width:899px){.chat{bottom:calc(70px + env(safe-area-inset-bottom))}.totop{bottom:calc(142px + env(safe-area-inset-bottom))}.chat-panel{max-height:calc(100vh - 170px)}}
+.chat-note{font-size:.78rem;color:var(--grey);line-height:1.4;text-align:center}
+.chat-pop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}
+.chat-pop-box{background:#fff;color:var(--ink);border-radius:16px;padding:30px 28px 26px;max-width:360px;width:100%;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.4);display:grid;gap:10px;justify-items:center}
+.chat-pop-icon{width:54px;height:54px;color:#2e8b4f}
+.chat-pop-box h3{font-family:var(--display);font-size:1.5rem;font-weight:400}
+.chat-pop-box p{color:var(--text-soft)}
+.chat-pop-box .btn{margin-top:8px;min-width:120px;background:#e4702b;border-color:#e4702b;border-radius:10px}

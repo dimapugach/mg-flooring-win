@@ -36,7 +36,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!get('name')) return fail(400, 'Please enter your name.');
   if (!/^[^\s@,;:<>()"]+@[^\s@,;:<>()"]+\.[^\s@,;:<>()"]+$/.test(get('email'))) return fail(400, 'Please enter a valid email address.');
   if (get('kind') === 'quote' && get('phone').replace(/\D/g, '').length < 10) return fail(400, 'Please enter a 10-digit phone number.');
-  if (get('consent') !== 'yes') return fail(400, 'Please tick the consent box.');
+  if (get('kind') !== 'chat' && get('consent') !== 'yes') return fail(400, 'Please tick the consent box.'); // the chat bubble shows a privacy note instead of a box
   for (const [k, label, max] of FIELDS) if (get(k).length > max) return fail(400, `${label} is too long.`);
 
   const files = form.getAll('photos').filter((f): f is File => typeof f !== 'string' && f.size > 0);
@@ -54,7 +54,7 @@ export async function POST(request: Request): Promise<Response> {
     type: f.type,
     data: Buffer.from(await f.arrayBuffer()).toString('base64'),
   })));
-  const data = { ...Object.fromEntries(FIELDS.map(([k]) => [k, get(k)])), kind: get('kind') === 'contact' ? 'contact' : 'quote', photos };
+  const data = { ...Object.fromEntries(FIELDS.map(([k]) => [k, get(k)])), kind: ['contact', 'chat'].includes(get('kind')) ? 'contact' : 'quote', photos };
 
   hits.set(ip, [...recent, Date.now()]); // count the attempt, even if sending fails
 
