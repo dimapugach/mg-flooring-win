@@ -620,7 +620,7 @@ function doc({ title, desc, route, body, photo }: { title: string; desc: string;
 ${url ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/img/${photo ? `${photo}-${img[photo].sizes.at(-1)}.webp` : 'share-main.jpg'}">${photo ? '' : '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'}` : ''}
 ${seo.googleVerification ? `<meta name="google-site-verification" content="${esc(seo.googleVerification)}">` : ''}
 <meta name="theme-color" content="#070707">
-<link rel="icon" href="${base}img/favicon.png"><link rel="apple-touch-icon" href="${base}img/favicon.png">
+<link rel="icon" href="${base}img/favicon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="${base}img/favicon-48.png" sizes="48x48" type="image/png"><link rel="shortcut icon" href="${base}favicon.ico"><link rel="apple-touch-icon" href="${base}img/apple-touch-icon.png">
 <link rel="stylesheet" href="${base}styles.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>${ga}
 </head><body${PREVIEW ? ' data-preview' : ''}>${body}<script src="${base}app.js" defer></script></body></html>`;
