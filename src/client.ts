@@ -276,7 +276,7 @@ $$<HTMLFormElement>('[data-quote]').forEach((form) => {
     });
     $('[data-chat-pop-close]', pop)!.addEventListener('click', closePop);
     pop.addEventListener('click', (e) => { if (e.target === pop) closePop(); });
-    toggle.addEventListener('click', () => set(panel.hidden));
+    toggle.addEventListener('click', () => set(panel.hidden === true));
     $('[data-chat-close]', box)!.addEventListener('click', () => set(false));
     $('[data-chat-dismiss]', box)!.addEventListener('click', () => { teaser.hidden = true; try { sessionStorage.setItem('chat-teaser', '1'); } catch {} });
     addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!pop.hidden) closePop(); else if (!panel.hidden) set(false); });
